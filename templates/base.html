@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Облако — мои файлы{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='icon.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='cloud.css') }}">
+  <script defer src="{{ url_for('static', filename='forms.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='icon.png') }}" width="31" height="31" alt="">Облако</a>
+      <span class="topbar-label">Текстовые файлы</span>
+    </div>
+  </header>
+  <main class="workspace">
+    {% for note in get_flashed_messages() %}
+      <p class="notice" role="status">{{ note }}</p>
+    {% endfor %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

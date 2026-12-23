@@ -1,0 +1,4 @@
+.git
+.venv
+cloud_storage
+__pycache__

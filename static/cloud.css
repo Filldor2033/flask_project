@@ -1,0 +1,36 @@
+:root {
+  --canvas: #f5f6fb;
+  --ink: #1c2845;
+  --muted: #4a5873;
+  --line: #dde3f0;
+  --accent: #334784;
+  --accent-dark: #213263;
+  --soft: #edf0fc;
+}
+:focus-visible { outline-color: #3a559f; }
+h1 { font-size: clamp(2.15rem, 5vw, 3.35rem); }
+.upload-panel { border-color: #d7dff5; }
+.upload-icon { background: #dfe6fb; }
+.upload-copy p { overflow-wrap: anywhere; }
+input::file-selector-button, input[type="search"], select, textarea, .secondary, .text-field {
+  border-color: #c8d1e6;
+}
+thead { background: #f3f5fc; }
+tbody tr:hover { background: #fafbff; }
+.file-icon { width: 40px; }
+.file-count { margin-top: 4px; color: var(--muted); font-size: .82rem; }
+.workspace-actions, .sort-group, .rename-form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.workspace-actions { flex: 0 0 auto; max-width: 100%; }
+.text-field { display: block; min-width: 0; width: min(100%, 420px); min-height: 42px; border-width: 1px; border-style: solid; border-radius: 8px; padding: 8px 10px; }
+.editor > .text-field { margin-bottom: 16px; }
+.preview { margin: 12px 0 16px; padding: 16px; min-height: 140px; border-radius: 8px; background: #f4f6fb; white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.65 Consolas, monospace; }
+summary { color: var(--accent); cursor: pointer; font-weight: 650; }
+.rename-form { margin-top: 12px; }
+.rename-form .text-field { flex: 1 1 220px; }
+@media (max-width: 660px) {
+  .filters { width: 100%; flex-wrap: wrap; }
+  .sort-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); width: 100%; }
+  .sort-group select { width: 100%; }
+  .metric { padding-left: 50px; }
+  .rename-form { align-items: start; }
+}

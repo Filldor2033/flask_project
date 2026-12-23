@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name if item else 'Новый файл' }} — Облако{% endblock %}
+{% block main %}
+<a class="back" href="{{ url_for('preview_file', file_id=item.id) if item else url_for('index') }}">← {{ 'К просмотру' if item else 'К списку файлов' }}</a>
+<section aria-labelledby="heading">
+  <div class="intro editor-intro">
+    <div><h1 id="heading">{{ item.name if item else 'Новый файл' }}</h1><p>Текстовый редактор</p></div>
+  </div>
+  {% if warning %}
+    <p class="notice warning" role="alert">{{ warning }}
+      {% if conflict %}Ваш текст сохранён в поле. <a href="{{ url_for('edit_file', file_id=item.id) }}">Открыть последнюю версию</a>.{% endif %}
+    </p>
+  {% endif %}
+  <form class="editor" method="post" enctype="multipart/form-data"
+        action="{{ url_for('save_file', file_id=item.id) if item else url_for('new_file') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if item %}
+      <input type="hidden" name="revision" value="{{ item.revision }}">
+    {% else %}
+      <label for="name">Имя с расширением</label>
+      <input class="text-field" id="name" name="name" type="text" placeholder="Заметка.txt" maxlength="220" required value="{{ name }}">
+    {% endif %}
+    <label for="content">Содержимое</label>
+    {# Начальный перевод строки не попадает в значение textarea. #}
+    <textarea id="content" name="content" rows="12" spellcheck="false">
+{{ content }}</textarea>
+    <div class="editor-actions">
+      <a class="secondary" href="{{ url_for('preview_file', file_id=item.id) if item else url_for('index') }}">Отмена</a>
+      <button class="primary" type="submit">{{ 'Сохранить мою версию' if conflict else 'Сохранить' if item else 'Создать' }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{
+  "name": "Flask Cloud",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {"8000": {"label": "Облако — Flask", "onAutoForward": "notify"}},
+  "postCreateCommand": "python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+  "postStartCommand": "bash .devcontainer/start.sh"
+}

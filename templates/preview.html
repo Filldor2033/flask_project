@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} — Облако{% endblock %}
+{% block main %}
+<a class="back" href="{{ url_for('index') }}">← К списку файлов</a>
+<section aria-labelledby="heading">
+  <div class="intro editor-intro">
+    <div>
+      <h1 id="heading">{{ item.name }}</h1>
+      <p>{{ item.content|length|file_size }} · изменён <time datetime="{{ item.modified_at }}">{{ item.modified_at|local_time }} UTC</time></p>
+    </div>
+    <div class="workspace-actions">
+      <a class="secondary" href="{{ url_for('download_file', file_id=item.id) }}">Скачать</a>
+      <a class="primary" href="{{ url_for('edit_file', file_id=item.id) }}">Редактировать</a>
+    </div>
+  </div>
+  <div class="editor">
+    <h2>Содержимое</h2>
+    {% if content %}<pre class="preview">{{ content }}</pre>{% else %}<p class="preview">Файл пуст.</p>{% endif %}
+    <details>
+      <summary>Переименовать файл</summary>
+      <form class="rename-form" action="{{ url_for('rename_file', file_id=item.id) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="sr-only" for="name">Новое имя файла</label>
+        <input class="text-field" id="name" name="name" type="text" required maxlength="220" value="{{ item.name }}">
+        <button class="secondary" type="submit">Переименовать</button>
+      </form>
+    </details>
+  </div>
+</section>
+{% endblock %}
