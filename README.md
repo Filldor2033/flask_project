@@ -2,6 +2,8 @@
 
 Веб-приложение на Flask позволяет работать с текстовыми файлами по HTTP.
 
+[Открыть опубликованное приложение](https://flask-cloud-homework-p6jr55rwx9p2rp5-8000.app.github.dev). Адрес работает, пока запущен Codespace «Flask Cloud Homework». После остановки его можно снова запустить в [GitHub Codespaces](https://github.com/codespaces).
+
 ## Возможности
 
 - Создание файлов в браузере и загрузка TXT, MD, CSV, JSON и LOG в UTF-8.
